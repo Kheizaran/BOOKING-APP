@@ -41,29 +41,92 @@ body {
 }
 
 .wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px calc(56px + env(safe-area-inset-bottom));
+}
+
+/* The booking card stays narrow and centred however wide the page gets —
+   a form stretched across a desktop monitor is horrible to fill in. */
+.booking {
   max-width: 520px;
   margin: 0 auto;
-  padding: 32px 20px calc(48px + env(safe-area-inset-bottom));
+  scroll-margin-top: 24px;
 }
 
-/* --- Header --------------------------------------------------------------- */
+/* --- The opening ---------------------------------------------------------- */
 
-.head { margin-bottom: 24px; }
+.hero {
+  display: grid;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
 h1 {
-  font-size: 24px;
-  line-height: 1.25;
-  margin: 0 0 8px;
-  letter-spacing: -0.02em;
+  font-size: clamp(30px, 7vw, 40px);
+  line-height: 1.1;
+  margin: 0 0 14px;
+  letter-spacing: -0.03em;
 }
 
-.sub { margin: 0 0 10px; color: var(--muted); }
+.sub {
+  margin: 0 0 12px;
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 34ch;
+}
 
 .meta {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+.meta .dot { margin: 0 4px; }
+
+/* Shown at every size. Whether the times are already visible depends on how
+   tall the photo is, and that varies with whatever gets uploaded — so the
+   way to a booking is always one tap, rather than sometimes. */
+.cta {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 14px 26px;
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cta:hover { opacity: .88; }
+
+.hero-media {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+  line-height: 0;
+}
+
+/* No fixed shape here on purpose: the picture keeps its own proportions, so
+   a square, a portrait or a wide shot all display whole rather than being
+   cropped to fit. */
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* --- Cards ---------------------------------------------------------------- */
@@ -277,9 +340,30 @@ input:focus {
 /* --- Bigger screens ------------------------------------------------------- */
 
 @media (min-width: 560px) {
-  .wrap { padding-top: 56px; }
-  h1 { font-size: 28px; }
+  .wrap { padding-top: 48px; }
   .card { padding: 24px; }
+}
+
+/* Side by side once there's room. Below this the hero simply stacks, which
+   is what a phone gets — and a phone is what most people will use. */
+@media (min-width: 900px) {
+  .wrap { padding-top: 72px; }
+
+  .hero {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 56px;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+
+  /* No photo set? Then don't leave an empty column — line the words up over
+     the booking card instead, so the page still reads as one piece. */
+  .hero:not(:has(.hero-media:not([hidden]))) {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

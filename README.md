@@ -113,6 +113,26 @@ Then click **Free the slot up again** to undo your test booking.
 
 ---
 
+## Getting bookings into your calendar
+
+Every booking email — yours and your client's — carries two ways into a calendar:
+
+- **An "Add to Google Calendar" link.** Click it and Google opens with the
+  session already filled in: title, date, time, length, meeting link. You
+  press Save. Nothing to set up, no permissions to grant.
+- **An attached `session.ics` file.** That's the universal calendar format.
+  It works in Apple Calendar and Outlook as well as Google, and on a phone it
+  usually opens the calendar app the moment you tap it.
+
+Your client gets both too, so the session lands in their calendar as well and
+they're less likely to forget.
+
+**If you'd rather bookings appeared in your calendar automatically**, with no
+clicking at all, that's possible — but it needs a Google Cloud project, a
+service account, and a key file added to Vercel. It's roughly the same amount
+of fiddly setup as the app password was. Worth it once you're taking bookings
+most days; not worth it before then. Ask when you want it.
+
 ## Things you might want to change
 
 All of these live in one file: **`lib/config.js`**. Tell me which one and

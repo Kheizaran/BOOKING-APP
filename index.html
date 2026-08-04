@@ -10,63 +10,80 @@
 <body>
   <main class="wrap">
 
-    <header class="head">
-      <h1 id="headline">Book an AI Consulting session</h1>
-      <p id="subhead" class="sub">One hour, one-to-one, over Google Meet.</p>
-      <p class="meta"><span id="duration">60 minutes</span> &middot; <span id="price">$100</span></p>
-    </header>
+    <!-- The opening: words on the left, picture on the right ---------------->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" id="eyebrow">AI CONSULTING</p>
+        <h1 id="headline">Book an AI Consulting session</h1>
+        <p class="sub" id="subhead">One hour, one-to-one, over Google Meet.</p>
 
-    <!-- Step 1 + 2: choose a day, then a time -->
-    <section id="step-pick" class="card" hidden>
-      <p id="tz-note" class="tznote"></p>
+        <p class="meta">
+          <span id="duration">60 minutes</span>
+          <span class="dot" aria-hidden="true">&middot;</span>
+          <span id="price">$100</span>
+        </p>
 
-      <div id="days" class="days" role="tablist" aria-label="Available days"></div>
-      <div id="times" class="times" aria-live="polite"></div>
+        <a class="cta" href="#book">Pick a time</a>
+      </div>
 
-      <p id="empty" class="empty" hidden>
-        No times open at the moment. Please check back soon.
-      </p>
+      <!-- Stays hidden until a photo is set in the settings file -->
+      <figure class="hero-media" id="hero-media" hidden>
+        <img id="hero-image" alt="">
+      </figure>
     </section>
 
-    <!-- Step 3: name and email -->
-    <section id="step-details" class="card" hidden>
-      <button type="button" class="back" id="back">&larr; Pick another time</button>
+    <!-- The booking itself --------------------------------------------------->
+    <div class="booking" id="book">
 
-      <p class="chosen">
-        <span class="chosen-label">Your time</span>
-        <strong id="chosen-time"></strong>
-        <span id="chosen-mine" class="chosen-mine"></span>
-      </p>
+      <section id="step-pick" class="card" hidden>
+        <p id="tz-note" class="tznote"></p>
 
-      <form id="form" novalidate>
-        <label for="name">Your name</label>
-        <input id="name" name="name" type="text" autocomplete="name" required
-               maxlength="80" placeholder="Sara Ahmadi">
+        <div id="days" class="days" role="tablist" aria-label="Available days"></div>
+        <div id="times" class="times" aria-live="polite"></div>
 
-        <label for="email">Your email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required
-               inputmode="email" maxlength="200" placeholder="you@example.com">
-        <p class="hint">This is where your confirmation goes.</p>
+        <p id="empty" class="empty" hidden>
+          No times open at the moment. Please check back soon.
+        </p>
+      </section>
 
-        <p id="error" class="error" hidden></p>
+      <section id="step-details" class="card" hidden>
+        <button type="button" class="back" id="back">&larr; Pick another time</button>
 
-        <button type="submit" class="primary" id="submit">Hold this spot</button>
-        <p class="fineprint" id="fineprint"></p>
-      </form>
-    </section>
+        <p class="chosen">
+          <span class="chosen-label">Your time</span>
+          <strong id="chosen-time"></strong>
+          <span id="chosen-mine" class="chosen-mine"></span>
+        </p>
 
-    <!-- Step 4: done -->
-    <section id="step-done" class="card done" hidden>
-      <div class="tick" aria-hidden="true">&check;</div>
-      <h2>Your spot is held</h2>
-      <p id="done-time" class="done-time"></p>
-      <p class="done-body" id="done-body"></p>
-    </section>
+        <form id="form" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required
+                 maxlength="80" placeholder="Sara Ahmadi">
 
-    <section id="step-loading" class="card loading">
-      <p>Loading available times&hellip;</p>
-    </section>
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required
+                 inputmode="email" maxlength="200" placeholder="you@example.com">
+          <p class="hint">This is where your confirmation goes.</p>
 
+          <p id="error" class="error" hidden></p>
+
+          <button type="submit" class="primary" id="submit">Hold this spot</button>
+          <p class="fineprint" id="fineprint"></p>
+        </form>
+      </section>
+
+      <section id="step-done" class="card done" hidden>
+        <div class="tick" aria-hidden="true">&check;</div>
+        <h2>Your spot is held</h2>
+        <p id="done-time" class="done-time"></p>
+        <p class="done-body" id="done-body"></p>
+      </section>
+
+      <section id="step-loading" class="card loading">
+        <p>Loading available times&hellip;</p>
+      </section>
+
+    </div>
   </main>
 
   <script src="/app.js"></script>
