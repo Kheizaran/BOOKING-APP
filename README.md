@@ -24,7 +24,7 @@ Your current rules:
 
 | Setting | Value |
 |---|---|
-| Session | AI Consulting, 60 minutes, $100 |
+| Session | AI Consulting, 60 minutes, $50 |
 | Your hours | Sunday–Friday, 18:00–20:00 Dubai time |
 | Saturday | Closed |
 | Gap between sessions | 15 minutes |
@@ -34,8 +34,9 @@ Your current rules:
 
 **Worth knowing:** a two-hour window fits one session comfortably. The page
 offers 18:00, 18:30 and 19:00 — but those overlap, so the first booking takes
-the evening. That's about **$2,400/month at full capacity.** Opening to 21:00
-gives you a real second slot each night. See "Things you might want to change".
+the evening. At $50 a session that's about **$1,200/month at full capacity.**
+Opening to 21:00 gives you a real second slot each night, which would double
+it. See "Things you might want to change".
 
 ---
 
