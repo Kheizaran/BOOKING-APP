@@ -25,11 +25,6 @@ export default async function handler(req, res) {
       price: config.price,
       timezone: config.timezone,
       timezoneLabel: config.timezoneLabel,
-      eyebrow: config.pageEyebrow,
-      headline: config.pageHeadline,
-      subhead: config.pageSubhead,
-      heroImage: config.heroImage,
-      heroImageAlt: config.heroImageAlt,
       holdHours: config.holdHours,
       slots: available,
     });

@@ -1,33 +1,222 @@
+:root {
+  --kh-canvas:  #e7e0d0;
+  --kh-card:    #f6f1e6;
+  --kh-border:  #ded5c1;
+  --kh-ink:     #1c1a16;
+  --kh-body:    #3a352c;
+  --kh-muted:   #5b5446;
+  --kh-accent:  #c56a4b;
+  --kh-accent-2:#b03e1f;
+  --kh-btn-ink: #f6f1e6;
+  --kh-panel:   #1b1a17;
+  --kh-shadow:  0 1px 2px rgba(28,26,22,.07), 0 8px 24px rgba(28,26,22,.06);
+  --kh-serif:   Domine, Georgia, 'Times New Roman', serif;
+  --kh-sans:    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kh-canvas:  #171613;
+    --kh-card:    #201e1a;
+    --kh-border:  #33302a;
+    --kh-ink:     #f0ebe0;
+    --kh-body:    #c9c3b6;
+    --kh-muted:   #948d7e;
+    --kh-accent:  #e2623e;
+    --kh-accent-2:#f07a56;
+    --kh-btn-ink: #16150f;
+    --kh-panel:   #100f0d;
+    --kh-shadow:  0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  }
+}
+
+.kh-hero {
+  box-sizing: border-box;
+  background: var(--kh-canvas);
+  color: var(--kh-body);
+  font-family: var(--kh-sans);
+  padding: 22px 20px 34px;
+  display: grid;
+  gap: 26px;
+  -webkit-font-smoothing: antialiased;
+}
+.kh-hero *, .kh-hero *::before, .kh-hero *::after { box-sizing: border-box; }
+.kh-hero p { margin: 0; }
+
+/* ── wordmark row ─────────────────────────────────────────── */
+.kh-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.kh-mark {
+  display: flex; align-items: center; gap: 11px;
+  font-size: 15px; font-weight: 600; letter-spacing: .5px; color: var(--kh-ink);
+}
+/* Primary mark — two overlapping stroke-only circles, per brand/logo.html.
+   Never filled, never recolored to anything but terracotta or ink. */
+.kh-mark svg { display: block; flex: 0 0 auto; }
+.kh-mark svg circle { stroke: var(--kh-accent); }
+.kh-lang {
+  font-size: 11px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase;
+  color: var(--kh-muted); border: 1px solid var(--kh-border);
+  padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  display: flex; align-items: baseline; gap: 5px;
+}
+/* Arabic script must never take letter-spacing or uppercasing. */
+.kh-lang .kh-fa {
+  font-family: Vazirmatn, 'Segoe UI', Tahoma, sans-serif;
+  font-size: 14px; font-weight: 500; letter-spacing: normal; text-transform: none;
+  color: var(--kh-ink); direction: rtl; unicode-bidi: isolate;
+}
+
+/* ── the promise ──────────────────────────────────────────── */
+.kh-lede { display: grid; gap: 14px; }
+.kh-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--kh-accent-2);
+}
+.kh-h1 {
+  margin: 0;
+  font-family: var(--kh-serif);
+  font-weight: 400;
+  font-size: clamp(31px, 8.6vw, 40px);
+  line-height: 1.14;
+  letter-spacing: -.4px;
+  color: var(--kh-ink);
+  text-wrap: pretty;
+}
+.kh-h1 em { font-style: normal; color: var(--kh-accent); }
+.kh-sub { font-size: 16.5px; line-height: 1.6; max-width: 34em; text-wrap: pretty; }
+
+/* ── CTA — stays inside the first thumb-length ────────────── */
+.kh-cta { display: grid; gap: 11px; justify-items: start; }
+.kh-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 54px; padding: 0 26px;
+  background: var(--kh-accent); color: var(--kh-btn-ink);
+  font: inherit; font-size: 17px; font-weight: 600; letter-spacing: .1px;
+  border: 0; border-radius: 14px; text-decoration: none;
+  box-shadow: var(--kh-shadow);
+  transition: background .16s ease, transform .16s ease;
+}
+.kh-btn:hover { background: var(--kh-accent-2); }
+.kh-btn:active { transform: translateY(1px); }
+.kh-btn:focus-visible { outline: 2px solid var(--kh-ink); outline-offset: 3px; }
+.kh-btn span[aria-hidden] { font-size: 19px; line-height: 1; }
+.kh-meta { font-size: 14px; color: var(--kh-muted); }
+.kh-meta b { color: var(--kh-ink); font-weight: 600; }
+.kh-slots { font-size: 13.5px; color: var(--kh-accent-2); font-weight: 600; }
+
+/* ── proof strip ──────────────────────────────────────────── */
+.kh-proof {
+  display: grid; gap: 1px;
+  background: var(--kh-border);
+  border: 1px solid var(--kh-border);
+  border-radius: 16px; overflow: hidden;
+}
+.kh-proof div { background: var(--kh-card); padding: 13px 15px; display: grid; gap: 3px; }
+.kh-proof dt, .kh-proof strong {
+  font-family: var(--kh-serif); font-size: 19px; font-weight: 400; color: var(--kh-ink);
+}
+.kh-proof small { font-size: 12.5px; line-height: 1.45; color: var(--kh-muted); }
+
+/* ── the hour ─────────────────────────────────────────────── */
+.kh-hour {
+  background: var(--kh-card); border: 1px solid var(--kh-border);
+  border-radius: 18px; padding: 20px 18px; display: grid; gap: 18px;
+  box-shadow: var(--kh-shadow);
+}
+.kh-hour > h2 {
+  margin: 0; font-family: var(--kh-serif); font-weight: 400;
+  font-size: 20px; line-height: 1.3; color: var(--kh-ink);
+}
+.kh-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.kh-steps li { display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: start; }
+.kh-steps b {
+  font-size: 12px; font-weight: 700; letter-spacing: .4px; color: var(--kh-accent);
+  padding-top: 3px; font-variant-numeric: tabular-nums;
+}
+.kh-steps span { display: grid; gap: 3px; }
+.kh-steps strong { font-size: 15.5px; font-weight: 600; color: var(--kh-ink); }
+.kh-steps small { font-size: 14px; line-height: 1.55; color: var(--kh-body); text-wrap: pretty; }
+
+/* ── photo ────────────────────────────────────────────────── */
+.kh-photo { margin: 0; display: grid; gap: 8px; }
+.kh-photo > div {
+  aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 78% 12%, color-mix(in oklab, var(--kh-accent) 12%, transparent), transparent 62%),
+    var(--kh-card);
+  border: 1px solid var(--kh-border);
+  display: grid; place-items: center; padding: 18px; text-align: center;
+}
+.kh-photo > div > p {
+  font-size: 13px; line-height: 1.5; color: var(--kh-muted); max-width: 22em;
+}
+.kh-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kh-photo figcaption { font-size: 12.5px; line-height: 1.5; color: var(--kh-muted); }
+
+/* ── fit / not fit ────────────────────────────────────────── */
+.kh-fit { display: grid; gap: 10px; }
+.kh-fit p { font-size: 14.5px; line-height: 1.6; text-wrap: pretty; }
+.kh-fit p:last-child { color: var(--kh-muted); }
+.kh-fit b { color: var(--kh-ink); font-weight: 600; }
+
+.kh-safety {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; line-height: 1.5; color: var(--kh-body);
+  border-top: 1px solid var(--kh-border); padding-top: 16px;
+}
+.kh-safety::before {
+  content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%;
+  background: #7fa05a;
+}
+
+/* ── wider screens ────────────────────────────────────────── */
+@media (min-width: 700px) {
+  .kh-hero {
+    max-width: 1040px; margin: 0 auto; padding: 34px 40px 56px;
+    grid-template-columns: 1.05fr .95fr;
+    grid-template-areas:
+      "top    top"
+      "lede   photo"
+      "cta    photo"
+      "proof  hour"
+      "fit    hour"
+      "safety hour";
+    column-gap: 48px; row-gap: 24px; align-content: start;
+  }
+  .kh-top    { grid-area: top; }
+  .kh-lede   { grid-area: lede; align-content: end; }
+  .kh-cta    { grid-area: cta; }
+  .kh-proof  { grid-area: proof; grid-template-columns: 1fr 1fr 1fr; }
+  .kh-hour   { grid-area: hour; align-self: start; }
+  .kh-photo  { grid-area: photo; align-self: start; }
+  .kh-fit    { grid-area: fit; }
+  .kh-safety { grid-area: safety; align-self: start; }
+  .kh-h1 { font-size: clamp(40px, 4.4vw, 50px); }
+  .kh-sub { font-size: 17.5px; }
+}
 /* ===========================================================================
-   Styling for the booking page. Built phone-first: everything is one column
-   with big tap targets, and it just gets more comfortable on a bigger screen.
+   BOOKING CARD
+   The design above owns the landing section. These rules style the picker and
+   form below it, pointing at the same colour tokens so the page reads as one
+   piece rather than two designs stacked.
    =========================================================================== */
 
 :root {
-  --bg: #0f1115;
-  --card: #171a21;
-  --line: #262b36;
-  --text: #eef0f4;
-  --muted: #99a1b0;
-  --accent: #6c8cff;
-  --accent-ink: #ffffff;
-  --ok: #43c59e;
-  --bad: #ff7a7a;
-  --radius: 14px;
+  --bg:         var(--kh-canvas);
+  --card:       var(--kh-card);
+  --line:       var(--kh-border);
+  --text:       var(--kh-ink);
+  --muted:      var(--kh-muted);
+  --accent:     var(--kh-accent);
+  --accent-ink: var(--kh-btn-ink);
+  --ok:         #7fa05a;
+  --bad:        #b03e1f;
+  --radius:     16px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f6f7f9;
-    --card: #ffffff;
-    --line: #e3e6ec;
-    --text: #14171d;
-    --muted: #626b7b;
-    --accent: #3c5ce0;
-    --accent-ink: #ffffff;
-    --ok: #128a68;
-    --bad: #c0392b;
-  }
+@media (prefers-color-scheme: dark) {
+  :root { --bad: #f07a56; }
 }
 
 * { box-sizing: border-box; }
@@ -36,119 +225,33 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 16px/1.55 var(--kh-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 .wrap {
-  max-width: 1120px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 32px 20px calc(56px + env(safe-area-inset-bottom));
+  padding: 0 20px calc(56px + env(safe-area-inset-bottom));
 }
 
-/* The booking card stays narrow and centred however wide the page gets —
-   a form stretched across a desktop monitor is horrible to fill in. */
 .booking {
   max-width: 520px;
   margin: 0 auto;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 20px;
 }
-
-/* --- The opening ---------------------------------------------------------- */
-
-.hero {
-  display: grid;
-  gap: 28px;
-  margin-bottom: 36px;
-}
-
-.eyebrow {
-  margin: 0 0 12px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-h1 {
-  font-size: clamp(30px, 7vw, 40px);
-  line-height: 1.1;
-  margin: 0 0 14px;
-  letter-spacing: -0.03em;
-}
-
-.sub {
-  margin: 0 0 12px;
-  font-size: 17px;
-  color: var(--muted);
-  max-width: 34ch;
-}
-
-.meta {
-  margin: 0;
-  font-size: 15px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.meta .dot { margin: 0 4px; }
-
-/* Shown at every size. Whether the times are already visible depends on how
-   tall the photo is, and that varies with whatever gets uploaded — so the
-   way to a booking is always one tap, rather than sometimes. */
-.cta {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 14px 26px;
-  min-height: 48px;
-  border-radius: 12px;
-  background: var(--text);
-  color: var(--bg);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.cta:hover { opacity: .88; }
-
-.hero-media {
-  margin: 0;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--card);
-  line-height: 0;
-}
-
-/* No fixed shape here on purpose: the picture keeps its own proportions, so
-   a square, a portrait or a wide shot all display whole rather than being
-   cropped to fit. */
-.hero-media img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* --- Cards ---------------------------------------------------------------- */
 
 .card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px;
+  box-shadow: var(--kh-shadow);
 }
 
-.loading, .empty {
-  color: var(--muted);
-  text-align: center;
-  margin: 0;
-}
+.loading, .empty { color: var(--muted); text-align: center; margin: 0; }
 
-.tznote {
-  margin: 0 0 16px;
-  font-size: 13px;
-  color: var(--muted);
-}
+.tznote { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
 
 /* --- Day picker: a horizontal swipe strip --------------------------------- */
 
@@ -232,8 +335,8 @@ h1 {
   margin: 0 0 20px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent);
 }
 
 .chosen-label {
@@ -247,19 +350,9 @@ h1 {
 
 .chosen strong { font-size: 17px; display: block; }
 
-.chosen-mine {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 3px;
-}
+.chosen-mine { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
 
-label {
-  display: block;
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 6px;
-}
+label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
 
 input {
   width: 100%;
@@ -273,39 +366,28 @@ input {
   margin-bottom: 16px;
 }
 
-input:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-  border-color: transparent;
-}
+input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
 
-.hint {
-  margin: -10px 0 18px;
-  font-size: 13px;
-  color: var(--muted);
-}
+.hint { margin: -10px 0 18px; font-size: 13px; color: var(--muted); }
 
 .primary {
   width: 100%;
   padding: 15px;
-  min-height: 50px;
+  min-height: 54px;
   font: inherit;
+  font-size: 17px;
   font-weight: 600;
   color: var(--accent-ink);
   background: var(--accent);
   border: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   cursor: pointer;
 }
 
+.primary:hover { background: var(--kh-accent-2); }
 .primary:disabled { opacity: .6; cursor: default; }
 
-.fineprint {
-  margin: 12px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-  text-align: center;
-}
+.fineprint { margin: 12px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
 
 .error {
   margin: 0 0 14px;
@@ -313,8 +395,8 @@ input:focus {
   border-radius: 10px;
   font-size: 14px;
   color: var(--bad);
-  background: color-mix(in srgb, var(--bad) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--bad) 30%, transparent);
+  background: color-mix(in oklab, var(--bad) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--bad) 30%, transparent);
 }
 
 /* --- Done ----------------------------------------------------------------- */
@@ -330,41 +412,12 @@ input:focus {
   border-radius: 50%;
   font-size: 26px;
   color: var(--ok);
-  background: color-mix(in srgb, var(--ok) 15%, transparent);
+  background: color-mix(in oklab, var(--ok) 18%, transparent);
 }
 
 .done h2 { margin: 0 0 8px; font-size: 20px; }
 .done-time { margin: 0 0 14px; font-size: 16px; }
 .done-body { margin: 0; color: var(--muted); font-size: 15px; }
-
-/* --- Bigger screens ------------------------------------------------------- */
-
-@media (min-width: 560px) {
-  .wrap { padding-top: 48px; }
-  .card { padding: 24px; }
-}
-
-/* Side by side once there's room. Below this the hero simply stacks, which
-   is what a phone gets — and a phone is what most people will use. */
-@media (min-width: 900px) {
-  .wrap { padding-top: 72px; }
-
-  .hero {
-    grid-template-columns: 1fr 1.15fr;
-    gap: 56px;
-    align-items: center;
-    margin-bottom: 56px;
-  }
-
-  /* No photo set? Then don't leave an empty column — line the words up over
-     the booking card instead, so the page still reads as one piece. */
-  .hero:not(:has(.hero-media:not([hidden]))) {
-    grid-template-columns: 1fr;
-    max-width: 520px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
