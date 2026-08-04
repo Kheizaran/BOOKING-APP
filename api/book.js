@@ -8,15 +8,9 @@ import { allGridStarts, bookableStarts, slotKey, keyToStart, isValidStart } from
 import { getSlots, holdSlot, releaseSlot, withDayLock } from '../lib/store.js';
 import { sendClientEmail, sendOwnerEmail } from '../lib/email.js';
 import { signSlot } from '../lib/auth.js';
+import { baseUrl } from '../lib/links.js';
 
 const EMAIL_SHAPE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-
-function baseUrl(req) {
-  if (process.env.PUBLIC_BASE_URL) return process.env.PUBLIC_BASE_URL.replace(/\/$/, '');
-  const host = req.headers['x-forwarded-host'] || req.headers.host;
-  const proto = req.headers['x-forwarded-proto'] || 'https';
-  return `${proto}://${host}`;
-}
 
 /** Only trust a timezone the server actually recognises. */
 function safeZone(zone) {

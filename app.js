@@ -13,6 +13,7 @@ const state = {
   selectedDay: null,
   selectedSlot: null,
   visitorZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+  sameClock: false,   // does the visitor's clock match Dubai's?
 };
 
 // --- Formatting helpers -----------------------------------------------------
@@ -80,8 +81,13 @@ async function load() {
       return;
     }
 
-    const sameZone = state.visitorZone === info.timezone;
-    el('tz-note').textContent = sameZone
+    // Compare the clocks, not the timezone names: Muscat and Dubai are
+    // different names for the same time, so telling a visitor in Muscat to
+    // convert would be noise.
+    const sample = new Date(info.slots[0]);
+    state.sameClock = fmtTime(sample, state.visitorZone) === fmtTime(sample, info.timezone);
+
+    el('tz-note').textContent = state.sameClock
       ? `All times are ${info.timezoneLabel} time.`
       : `Times are shown in your local time (${state.visitorZone}). I'm in ${info.timezoneLabel}.`;
 
@@ -157,8 +163,7 @@ function chooseSlot(date) {
   el('chosen-time').textContent =
     `${fmtLongDate(date, state.visitorZone)} at ${fmtTime(date, state.visitorZone)}`;
 
-  const sameZone = state.visitorZone === state.info.timezone;
-  el('chosen-mine').textContent = sameZone
+  el('chosen-mine').textContent = state.sameClock
     ? ''
     : `That's ${fmtTime(date, state.info.timezone)} ${state.info.timezoneLabel} time.`;
 
