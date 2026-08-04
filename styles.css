@@ -94,8 +94,9 @@ h1 {
 
 .meta .dot { margin: 0 4px; }
 
-/* Only useful on a phone, where the times sit below the fold. On a wide
-   screen they're already visible, so the button would be pointless. */
+/* Shown at every size. Whether the times are already visible depends on how
+   tall the photo is, and that varies with whatever gets uploaded — so the
+   way to a booking is always one tap, rather than sometimes. */
 .cta {
   display: inline-block;
   margin-top: 22px;
@@ -119,12 +120,13 @@ h1 {
   line-height: 0;
 }
 
+/* No fixed shape here on purpose: the picture keeps its own proportions, so
+   a square, a portrait or a wide shot all display whole rather than being
+   cropped to fit. */
 .hero-media img {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: cover;
-  aspect-ratio: 16 / 10;
 }
 
 /* --- Cards ---------------------------------------------------------------- */
@@ -362,8 +364,6 @@ input:focus {
     margin-left: auto;
     margin-right: auto;
   }
-
-  .cta { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
