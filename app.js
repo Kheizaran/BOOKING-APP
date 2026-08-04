@@ -47,10 +47,22 @@ async function load() {
     const info = await response.json();
     state.info = info;
 
+    el('eyebrow').textContent = info.eyebrow;
     el('headline').textContent = info.headline;
     el('subhead').textContent = info.subhead;
     el('duration').textContent = `${info.sessionMinutes} minutes`;
     el('price').textContent = info.price;
+
+    // Show the photo only if one is set AND it actually loads. A missing
+    // file leaves a broken-image icon otherwise, which looks worse than
+    // having no picture at all.
+    if (info.heroImage) {
+      const image = el('hero-image');
+      image.alt = info.heroImageAlt || '';
+      image.addEventListener('load', () => { el('hero-media').hidden = false; });
+      image.addEventListener('error', () => { el('hero-media').hidden = true; });
+      image.src = info.heroImage;
+    }
     el('fineprint').textContent =
       `No payment now. I'll email you the details and hold your spot for ${info.holdHours} hours.`;
 
