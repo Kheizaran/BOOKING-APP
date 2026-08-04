@@ -90,7 +90,7 @@ In Vercel: **Settings → Environment Variables**. Add these:
 | `GMAIL_APP_PASSWORD` | the 16 letters from step 3 |
 | `OWNER_EMAIL` | `kheizaran.karampoor@gmail.com` |
 | `MANAGE_SECRET` | any long random jumble of letters and numbers you invent |
-| `PUBLIC_BASE_URL` | your Vercel address, e.g. `https://booking-app-xyz.vercel.app` |
+| `PUBLIC_BASE_URL` | *optional* — leave it out unless you move to your own domain |
 
 `MANAGE_SECRET` is what stops a stranger from guessing the "Mark as PAID"
 link. It doesn't matter what it is, only that it's long and nobody else

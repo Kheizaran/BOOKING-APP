@@ -13,8 +13,10 @@ const REQUIRED = [
   'GMAIL_APP_PASSWORD',
   'OWNER_EMAIL',
   'MANAGE_SECRET',
-  'PUBLIC_BASE_URL',
 ];
+
+// Not required: the site works out its own address from the incoming request.
+const OPTIONAL = ['PUBLIC_BASE_URL'];
 
 export default async function handler(req, res) {
   const settings = {};
@@ -30,9 +32,25 @@ export default async function handler(req, res) {
     }
   }
 
+  const notes = [];
+
+  for (const name of OPTIONAL) {
+    const value = (process.env[name] || '').trim();
+    if (!value) {
+      settings[name] = 'not set — fine, the site uses its own address';
+      continue;
+    }
+    settings[name] = `set (${value.length} characters)`;
+    if (!/^https?:\/\//.test(value)) {
+      notes.push(
+        `${name} is set to something that isn't a web address, so it is being ignored. ` +
+        `Either delete it or make it look like https://your-site.vercel.app`
+      );
+    }
+  }
+
   // The app password is 16 letters once Google's decorative spaces are gone.
   const pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
-  const notes = [];
   if (pass && pass.length !== 16) {
     notes.push(
       `GMAIL_APP_PASSWORD is ${pass.length} characters without spaces, but a Google ` +
