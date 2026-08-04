@@ -7,6 +7,12 @@
 
 const el = (id) => document.getElementById(id);
 
+/** Sets text on an element if the page still has it. */
+function setText(id, value) {
+  const node = el(id);
+  if (node) node.textContent = value;
+}
+
 const state = {
   info: null,
   byDay: new Map(),   // "2026-08-05" (visitor's local day) -> [Date, Date...]
@@ -48,22 +54,13 @@ async function load() {
     const info = await response.json();
     state.info = info;
 
-    el('eyebrow').textContent = info.eyebrow;
-    el('headline').textContent = info.headline;
-    el('subhead').textContent = info.subhead;
-    el('duration').textContent = `${info.sessionMinutes} minutes`;
-    el('price').textContent = info.price;
-
-    // Show the photo only if one is set AND it actually loads. A missing
-    // file leaves a broken-image icon otherwise, which looks worse than
-    // having no picture at all.
-    if (info.heroImage) {
-      const image = el('hero-image');
-      image.alt = info.heroImageAlt || '';
-      image.addEventListener('load', () => { el('hero-media').hidden = false; });
-      image.addEventListener('error', () => { el('hero-media').hidden = true; });
-      image.src = info.heroImage;
-    }
+    // The landing section's words are written by hand in index.html. Only the
+    // figures that live in the settings file are filled in here, and each one
+    // is optional — a redesign that drops an element must not stop the page
+    // loading its times.
+    setText('duration', `${info.sessionMinutes} minutes`);
+    setText('price', info.price);
+    setText('hold-hours', String(info.holdHours));
     el('fineprint').textContent =
       `No payment now. I'll email you the details and hold your spot for ${info.holdHours} hours.`;
 
