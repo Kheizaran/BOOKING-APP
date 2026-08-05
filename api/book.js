@@ -35,16 +35,16 @@ export default async function handler(req, res) {
     const cleanEmail = String(email || '').trim().toLowerCase();
 
     if (cleanName.length < 2 || cleanName.length > 80) {
-      return res.status(400).json({ error: 'Please enter your name.' });
+      return res.status(400).json({ code: 'name', error: 'Please enter your name.' });
     }
     if (!EMAIL_SHAPE.test(cleanEmail) || cleanEmail.length > 200) {
-      return res.status(400).json({ error: 'Please enter a valid email address.' });
+      return res.status(400).json({ code: 'email', error: 'Please enter a valid email address.' });
     }
 
     const now = DateTime.utc();
     const start = DateTime.fromISO(String(slot || ''), { zone: 'utc' });
     if (!start.isValid || !isValidStart(start, now)) {
-      return res.status(400).json({ error: 'That time is not available. Please pick another.' });
+      return res.status(400).json({ code: 'slot', error: 'That time is not available. Please pick another.' });
     }
 
     const clientZone = safeZone(timezone);
@@ -94,6 +94,7 @@ export default async function handler(req, res) {
       console.error('client email failed', error);
       await releaseSlot(key);
       return res.status(502).json({
+        code: 'email_failed',
         error: 'We could not send your confirmation email, so the booking was not kept. Please try again.',
       });
     }
@@ -125,12 +126,12 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     if (error.code === 'TAKEN') {
-      return res.status(409).json({ error: 'Sorry, that time was just taken. Please pick another.' });
+      return res.status(409).json({ code: 'taken', error: 'Sorry, that time was just taken. Please pick another.' });
     }
     if (error.message === 'BUSY') {
-      return res.status(409).json({ error: 'Someone else is booking right now. Please try again in a moment.' });
+      return res.status(409).json({ code: 'busy', error: 'Someone else is booking right now. Please try again in a moment.' });
     }
     console.error('booking failed', error);
-    return res.status(500).json({ error: 'Something went wrong. Please try again.' });
+    return res.status(500).json({ code: 'server', error: 'Something went wrong. Please try again.' });
   }
 }

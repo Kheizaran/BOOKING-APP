@@ -114,6 +114,21 @@ Then click **Free the slot up again** to undo your test booking.
 
 ---
 
+## Two pages, two languages
+
+| Address | Language |
+|---|---|
+| `booking-app-seven-gold.vercel.app` | English |
+| `booking-app-seven-gold.vercel.app/fa` | Farsi, right-to-left |
+
+The chip at the top of each page switches to the other. Both share one
+booking system — the same calendar, the same held spots, the same emails —
+so a booking made on either page appears on both.
+
+Wording for the booking card lives in `app.js`, in the `WORDS` block near the
+top: one section per language, side by side. The landing copy is written
+directly in `index.html` and `fa/index.html`.
+
 ## Getting bookings into your calendar
 
 Every booking email — yours and your client's — carries two ways into a calendar:
@@ -183,7 +198,11 @@ For anything else, tell me what you clicked and what you saw, and I'll fix it.
 
 | File | What it does |
 |---|---|
-| `index.html`, `styles.css`, `app.js` | the page people see |
+| `index.html` | the English page |
+| `fa/index.html` | the Farsi page |
+| `hero.css`, `hero-fa.css` | the landing design, one per language |
+| `booking.css` | the booking card, shared by both |
+| `app.js` | runs both pages; wording per language at the top |
 | `lib/config.js` | **all your settings** |
 | `lib/slots.js` | works out which times are free |
 | `lib/store.js` | saves bookings, expires holds |

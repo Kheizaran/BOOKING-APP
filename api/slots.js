@@ -23,6 +23,7 @@ export default async function handler(req, res) {
       sessionName: config.sessionName,
       sessionMinutes: config.sessionMinutes,
       price: config.price,
+      priceFa: config.priceFa,
       timezone: config.timezone,
       timezoneLabel: config.timezoneLabel,
       holdHours: config.holdHours,
